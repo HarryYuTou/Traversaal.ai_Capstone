@@ -1,0 +1,1055 @@
+{
+  "basis": "Planned shot intervals over real measured sentence timing; this is not semantic or word-level alignment scoring.",
+  "directorInputLimitation": "The existing director receives scene-level narration strings and shot slots, but no explicit per-line start/end timestamps. Exact within-scene keyword/action alignment is not guaranteed.",
+  "shots": [
+    {
+      "shotId": "shot-001",
+      "sceneId": "scene-01",
+      "fromSeconds": 0.0,
+      "toSeconds": 7.533333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-01-line-01",
+          "text": "Imagine standing on a mountain that can suddenly pour out glowing, melted rock.",
+          "overlapFrames": 115
+        }
+      ]
+    },
+    {
+      "shotId": "shot-002",
+      "sceneId": "scene-01",
+      "fromSeconds": 7.533333333333333,
+      "toSeconds": 15.033333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-01-line-01",
+          "text": "Imagine standing on a mountain that can suddenly pour out glowing, melted rock.",
+          "overlapFrames": 45
+        },
+        {
+          "narrationId": "scene-01-line-02",
+          "text": "That mountain is a volcano, one of the most powerful features on Earth.",
+          "overlapFrames": 142
+        },
+        {
+          "narrationId": "scene-01-line-03",
+          "text": "A volcano is an opening in Earth's crust, the thin, rocky outer layer we live on.",
+          "overlapFrames": 32
+        }
+      ]
+    },
+    {
+      "shotId": "shot-003",
+      "sceneId": "scene-01",
+      "fromSeconds": 15.033333333333333,
+      "toSeconds": 22.533333333333335,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-01-line-03",
+          "text": "A volcano is an opening in Earth's crust, the thin, rocky outer layer we live on.",
+          "overlapFrames": 142
+        },
+        {
+          "narrationId": "scene-01-line-04",
+          "text": "Through that opening, melted rock, hot gas and ash escape from deep inside the planet.",
+          "overlapFrames": 80
+        }
+      ]
+    },
+    {
+      "shotId": "shot-004",
+      "sceneId": "scene-01",
+      "fromSeconds": 22.533333333333335,
+      "toSeconds": 30.066666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-01-line-04",
+          "text": "Through that opening, melted rock, hot gas and ash escape from deep inside the planet.",
+          "overlapFrames": 94
+        },
+        {
+          "narrationId": "scene-01-line-05",
+          "text": "Mount Saint Helens and Mount Fuji are both famous examples.",
+          "overlapFrames": 123
+        }
+      ]
+    },
+    {
+      "shotId": "shot-005",
+      "sceneId": "scene-02",
+      "fromSeconds": 30.066666666666666,
+      "toSeconds": 37.13333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-02-line-01",
+          "text": "But not every volcano behaves the same way.",
+          "overlapFrames": 102
+        },
+        {
+          "narrationId": "scene-02-line-02",
+          "text": "Some eruptions are gentle, with red lava oozing slowly downhill like thick syrup.",
+          "overlapFrames": 101
+        }
+      ]
+    },
+    {
+      "shotId": "shot-006",
+      "sceneId": "scene-02",
+      "fromSeconds": 37.13333333333333,
+      "toSeconds": 44.233333333333334,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-02-line-02",
+          "text": "Some eruptions are gentle, with red lava oozing slowly downhill like thick syrup.",
+          "overlapFrames": 64
+        },
+        {
+          "narrationId": "scene-02-line-03",
+          "text": "Others explode violently, blasting ash and rock high into the sky.",
+          "overlapFrames": 140
+        }
+      ]
+    },
+    {
+      "shotId": "shot-007",
+      "sceneId": "scene-03",
+      "fromSeconds": 44.233333333333334,
+      "toSeconds": 49.43333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-03-line-01",
+          "text": "To understand any eruption, we need to answer two big questions.",
+          "overlapFrames": 134
+        },
+        {
+          "narrationId": "scene-03-line-02",
+          "text": "First, where does the melted rock come from?",
+          "overlapFrames": 13
+        }
+      ]
+    },
+    {
+      "shotId": "shot-008",
+      "sceneId": "scene-03",
+      "fromSeconds": 49.43333333333333,
+      "toSeconds": 54.6,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-03-line-02",
+          "text": "First, where does the melted rock come from?",
+          "overlapFrames": 76
+        },
+        {
+          "narrationId": "scene-03-line-03",
+          "text": "Second, what pushes it up and out?",
+          "overlapFrames": 70
+        }
+      ]
+    },
+    {
+      "shotId": "shot-009",
+      "sceneId": "scene-04",
+      "fromSeconds": 54.6,
+      "toSeconds": 62.333333333333336,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-04-line-01",
+          "text": "Let's start with the first question by looking deep inside Earth.",
+          "overlapFrames": 119
+        },
+        {
+          "narrationId": "scene-04-line-02",
+          "text": "On top is the crust, a thin shell of solid rock we live on.",
+          "overlapFrames": 59
+        }
+      ]
+    },
+    {
+      "shotId": "shot-010",
+      "sceneId": "scene-04",
+      "fromSeconds": 62.333333333333336,
+      "toSeconds": 70.03333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-04-line-02",
+          "text": "On top is the crust, a thin shell of solid rock we live on.",
+          "overlapFrames": 70
+        },
+        {
+          "narrationId": "scene-04-line-03",
+          "text": "Below the crust is the mantle, a thick layer of extremely hot rock.",
+          "overlapFrames": 141
+        },
+        {
+          "narrationId": "scene-04-line-04",
+          "text": "Surprise: most of the mantle isn't liquid. It's solid, just very hot.",
+          "overlapFrames": 14
+        }
+      ]
+    },
+    {
+      "shotId": "shot-011",
+      "sceneId": "scene-04",
+      "fromSeconds": 70.03333333333333,
+      "toSeconds": 77.76666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-04-line-04",
+          "text": "Surprise: most of the mantle isn't liquid. It's solid, just very hot.",
+          "overlapFrames": 133
+        },
+        {
+          "narrationId": "scene-04-line-05",
+          "text": "So something has to make that solid rock melt.",
+          "overlapFrames": 90
+        }
+      ]
+    },
+    {
+      "shotId": "shot-012",
+      "sceneId": "scene-05",
+      "fromSeconds": 77.76666666666667,
+      "toSeconds": 84.06666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-05-line-01",
+          "text": "When rock deep underground does melt, we call it magma.",
+          "overlapFrames": 108
+        },
+        {
+          "narrationId": "scene-05-line-02",
+          "text": "Magma is simply melted rock that is still below the surface.",
+          "overlapFrames": 72
+        }
+      ]
+    },
+    {
+      "shotId": "shot-013",
+      "sceneId": "scene-05",
+      "fromSeconds": 84.06666666666666,
+      "toSeconds": 90.36666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-05-line-02",
+          "text": "Magma is simply melted rock that is still below the surface.",
+          "overlapFrames": 51
+        },
+        {
+          "narrationId": "scene-05-line-03",
+          "text": "Once magma reaches the surface and flows out, it's called lava.",
+          "overlapFrames": 129
+        }
+      ]
+    },
+    {
+      "shotId": "shot-014",
+      "sceneId": "scene-06",
+      "fromSeconds": 90.36666666666666,
+      "toSeconds": 98.4,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-06-line-01",
+          "text": "Earth's crust is cracked into giant moving pieces called tectonic plates.",
+          "overlapFrames": 145
+        },
+        {
+          "narrationId": "scene-06-line-02",
+          "text": "Where two plates pull apart, the squeeze on the rock below drops.",
+          "overlapFrames": 87
+        }
+      ]
+    },
+    {
+      "shotId": "shot-015",
+      "sceneId": "scene-06",
+      "fromSeconds": 98.4,
+      "toSeconds": 106.43333333333334,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-06-line-02",
+          "text": "Where two plates pull apart, the squeeze on the rock below drops.",
+          "overlapFrames": 32
+        },
+        {
+          "narrationId": "scene-06-line-03",
+          "text": "With less pressure, hot mantle rock can melt.",
+          "overlapFrames": 98
+        },
+        {
+          "narrationId": "scene-06-line-04",
+          "text": "Where one plate slides under another, it carries water down with it.",
+          "overlapFrames": 105
+        }
+      ]
+    },
+    {
+      "shotId": "shot-016",
+      "sceneId": "scene-06",
+      "fromSeconds": 106.43333333333334,
+      "toSeconds": 114.46666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-06-line-04",
+          "text": "Where one plate slides under another, it carries water down with it.",
+          "overlapFrames": 24
+        },
+        {
+          "narrationId": "scene-06-line-05",
+          "text": "That water helps hot rock melt at a lower temperature.",
+          "overlapFrames": 112
+        },
+        {
+          "narrationId": "scene-06-line-06",
+          "text": "Either way, solid rock turns into magma.",
+          "overlapFrames": 93
+        }
+      ]
+    },
+    {
+      "shotId": "shot-017",
+      "sceneId": "scene-07",
+      "fromSeconds": 114.46666666666667,
+      "toSeconds": 123.26666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-07-line-01",
+          "text": "Most volcanoes form along these plate edges.",
+          "overlapFrames": 93
+        },
+        {
+          "narrationId": "scene-07-line-02",
+          "text": "But some appear far from any edge, above places called hot spots.",
+          "overlapFrames": 129
+        },
+        {
+          "narrationId": "scene-07-line-03",
+          "text": "At a hot spot, a column of extra hot mantle rock rises under a plate.",
+          "overlapFrames": 30
+        }
+      ]
+    },
+    {
+      "shotId": "shot-018",
+      "sceneId": "scene-07",
+      "fromSeconds": 123.26666666666667,
+      "toSeconds": 132.03333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-07-line-03",
+          "text": "At a hot spot, a column of extra hot mantle rock rises under a plate.",
+          "overlapFrames": 120
+        },
+        {
+          "narrationId": "scene-07-line-04",
+          "text": "As it rises, some of it melts, forming magma in the middle of a plate.",
+          "overlapFrames": 134
+        }
+      ]
+    },
+    {
+      "shotId": "shot-019",
+      "sceneId": "scene-08",
+      "fromSeconds": 132.03333333333333,
+      "toSeconds": 138.96666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-08-line-01",
+          "text": "So magma forms deep underground. But how does it travel upward?",
+          "overlapFrames": 131
+        },
+        {
+          "narrationId": "scene-08-line-02",
+          "text": "The answer is a property called density.",
+          "overlapFrames": 23
+        }
+      ]
+    },
+    {
+      "shotId": "shot-020",
+      "sceneId": "scene-08",
+      "fromSeconds": 138.96666666666667,
+      "toSeconds": 145.9,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-08-line-02",
+          "text": "The answer is a property called density.",
+          "overlapFrames": 68
+        },
+        {
+          "narrationId": "scene-08-line-03",
+          "text": "Density means how much matter is packed into a certain amount of space.",
+          "overlapFrames": 132
+        },
+        {
+          "narrationId": "scene-08-line-04",
+          "text": "Think of a drop of oil in a glass of water.",
+          "overlapFrames": 2
+        }
+      ]
+    },
+    {
+      "shotId": "shot-021",
+      "sceneId": "scene-08",
+      "fromSeconds": 145.9,
+      "toSeconds": 152.83333333333334,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-08-line-04",
+          "text": "Think of a drop of oil in a glass of water.",
+          "overlapFrames": 85
+        },
+        {
+          "narrationId": "scene-08-line-05",
+          "text": "The oil is less dense, so it slowly rises to the top.",
+          "overlapFrames": 114
+        }
+      ]
+    },
+    {
+      "shotId": "shot-022",
+      "sceneId": "scene-09",
+      "fromSeconds": 152.83333333333334,
+      "toSeconds": 159.56666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-09-line-01",
+          "text": "Magma works the same way. Hot melted rock is less dense than the solid rock around it.",
+          "overlapFrames": 180
+        },
+        {
+          "narrationId": "scene-09-line-02",
+          "text": "So a blob of magma slowly rises, like a bubble of oil in water.",
+          "overlapFrames": 13
+        }
+      ]
+    },
+    {
+      "shotId": "shot-023",
+      "sceneId": "scene-09",
+      "fromSeconds": 159.56666666666666,
+      "toSeconds": 166.33333333333334,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-09-line-02",
+          "text": "So a blob of magma slowly rises, like a bubble of oil in water.",
+          "overlapFrames": 125
+        },
+        {
+          "narrationId": "scene-09-line-03",
+          "text": "The solid rock around it is cooler, heavier and more tightly packed.",
+          "overlapFrames": 75
+        }
+      ]
+    },
+    {
+      "shotId": "shot-024",
+      "sceneId": "scene-09",
+      "fromSeconds": 166.33333333333334,
+      "toSeconds": 173.06666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-09-line-03",
+          "text": "The solid rock around it is cooler, heavier and more tightly packed.",
+          "overlapFrames": 58
+        },
+        {
+          "narrationId": "scene-09-line-04",
+          "text": "That denser rock presses in and squeezes the lighter magma upward.",
+          "overlapFrames": 135
+        }
+      ]
+    },
+    {
+      "shotId": "shot-025",
+      "sceneId": "scene-10",
+      "fromSeconds": 173.06666666666666,
+      "toSeconds": 182.36666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-10-line-01",
+          "text": "As magma rises, it squeezes through cracks and weak spots in the rock.",
+          "overlapFrames": 140
+        },
+        {
+          "narrationId": "scene-10-line-02",
+          "text": "Eventually it pools in a large underground space below the volcano.",
+          "overlapFrames": 130
+        }
+      ]
+    },
+    {
+      "shotId": "shot-026",
+      "sceneId": "scene-10",
+      "fromSeconds": 182.36666666666667,
+      "toSeconds": 191.66666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-10-line-02",
+          "text": "Eventually it pools in a large underground space below the volcano.",
+          "overlapFrames": 6
+        },
+        {
+          "narrationId": "scene-10-line-03",
+          "text": "This pool of melted rock is called a magma chamber.",
+          "overlapFrames": 112
+        },
+        {
+          "narrationId": "scene-10-line-04",
+          "text": "Think of it as an underground storage tank of hot liquid rock.",
+          "overlapFrames": 126
+        },
+        {
+          "narrationId": "scene-10-line-05",
+          "text": "As more magma arrives from below, the chamber slowly fills up.",
+          "overlapFrames": 26
+        }
+      ]
+    },
+    {
+      "shotId": "shot-027",
+      "sceneId": "scene-10",
+      "fromSeconds": 191.66666666666666,
+      "toSeconds": 200.96666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-10-line-05",
+          "text": "As more magma arrives from below, the chamber slowly fills up.",
+          "overlapFrames": 107
+        },
+        {
+          "narrationId": "scene-10-line-06",
+          "text": "The growing chamber pushes hard on the rock above it, sometimes even lifting the ground.",
+          "overlapFrames": 163
+        }
+      ]
+    },
+    {
+      "shotId": "shot-028",
+      "sceneId": "scene-11",
+      "fromSeconds": 200.96666666666667,
+      "toSeconds": 210.73333333333332,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-11-line-01",
+          "text": "So the chamber is filling and pushing. But what gives magma its real power?",
+          "overlapFrames": 147
+        },
+        {
+          "narrationId": "scene-11-line-02",
+          "text": "The answer is dissolved gas, mostly water vapor and carbon dioxide, mixed right into the magma.",
+          "overlapFrames": 92
+        }
+      ]
+    },
+    {
+      "shotId": "shot-029",
+      "sceneId": "scene-11",
+      "fromSeconds": 210.73333333333332,
+      "toSeconds": 220.5,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-11-line-02",
+          "text": "The answer is dissolved gas, mostly water vapor and carbon dioxide, mixed right into the magma.",
+          "overlapFrames": 115
+        },
+        {
+          "narrationId": "scene-11-line-03",
+          "text": "Dissolved means the gas is spread so completely through the liquid that you cannot see it.",
+          "overlapFrames": 163
+        },
+        {
+          "narrationId": "scene-11-line-04",
+          "text": "Think of a sealed bottle of soda. It looks calm, but fizz is hiding inside.",
+          "overlapFrames": 9
+        }
+      ]
+    },
+    {
+      "shotId": "shot-030",
+      "sceneId": "scene-11",
+      "fromSeconds": 220.5,
+      "toSeconds": 230.26666666666668,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-11-line-04",
+          "text": "Think of a sealed bottle of soda. It looks calm, but fizz is hiding inside.",
+          "overlapFrames": 144
+        },
+        {
+          "narrationId": "scene-11-line-05",
+          "text": "The cap keeps the bottle squeezed, so the gas stays dissolved in the drink.",
+          "overlapFrames": 140
+        }
+      ]
+    },
+    {
+      "shotId": "shot-031",
+      "sceneId": "scene-12",
+      "fromSeconds": 230.26666666666668,
+      "toSeconds": 238.13333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-12-line-01",
+          "text": "Deep underground, tons of rock press down on the magma from every side.",
+          "overlapFrames": 140
+        },
+        {
+          "narrationId": "scene-12-line-02",
+          "text": "That squeezing keeps the gas dissolved, just like the soda with its cap on.",
+          "overlapFrames": 87
+        }
+      ]
+    },
+    {
+      "shotId": "shot-032",
+      "sceneId": "scene-12",
+      "fromSeconds": 238.13333333333333,
+      "toSeconds": 246.0,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-12-line-02",
+          "text": "That squeezing keeps the gas dissolved, just like the soda with its cap on.",
+          "overlapFrames": 57
+        },
+        {
+          "narrationId": "scene-12-line-03",
+          "text": "But as magma rises, there is less rock above it, so the pressure drops.",
+          "overlapFrames": 137
+        },
+        {
+          "narrationId": "scene-12-line-04",
+          "text": "Now the gas comes out as tiny bubbles, like fizz when you open the bottle.",
+          "overlapFrames": 36
+        }
+      ]
+    },
+    {
+      "shotId": "shot-033",
+      "sceneId": "scene-12",
+      "fromSeconds": 246.0,
+      "toSeconds": 253.86666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-12-line-04",
+          "text": "Now the gas comes out as tiny bubbles, like fizz when you open the bottle.",
+          "overlapFrames": 107
+        },
+        {
+          "narrationId": "scene-12-line-05",
+          "text": "And the higher the magma climbs, the bigger those bubbles grow.",
+          "overlapFrames": 120
+        }
+      ]
+    },
+    {
+      "shotId": "shot-034",
+      "sceneId": "scene-13",
+      "fromSeconds": 253.86666666666667,
+      "toSeconds": 260.96666666666664,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-13-line-01",
+          "text": "All those growing bubbles take up space, and they need somewhere to go.",
+          "overlapFrames": 131
+        },
+        {
+          "narrationId": "scene-13-line-02",
+          "text": "They push the magma upward, toward the surface.",
+          "overlapFrames": 73
+        }
+      ]
+    },
+    {
+      "shotId": "shot-035",
+      "sceneId": "scene-13",
+      "fromSeconds": 260.96666666666664,
+      "toSeconds": 268.06666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-13-line-02",
+          "text": "They push the magma upward, toward the surface.",
+          "overlapFrames": 21
+        },
+        {
+          "narrationId": "scene-13-line-03",
+          "text": "They also press hard on the rock cap, the solid layer sitting on top of the chamber.",
+          "overlapFrames": 153
+        },
+        {
+          "narrationId": "scene-13-line-04",
+          "text": "At some point, the push becomes stronger than the rock can hold.",
+          "overlapFrames": 33
+        }
+      ]
+    },
+    {
+      "shotId": "shot-036",
+      "sceneId": "scene-13",
+      "fromSeconds": 268.06666666666666,
+      "toSeconds": 275.1666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-13-line-04",
+          "text": "At some point, the push becomes stronger than the rock can hold.",
+          "overlapFrames": 85
+        },
+        {
+          "narrationId": "scene-13-line-05",
+          "text": "The rock cracks, and magma bursts out. That is an eruption!",
+          "overlapFrames": 119
+        }
+      ]
+    },
+    {
+      "shotId": "shot-037",
+      "sceneId": "scene-14",
+      "fromSeconds": 275.1666666666667,
+      "toSeconds": 283.3666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-14-line-01",
+          "text": "So why do some eruptions ooze out while others explode?",
+          "overlapFrames": 111
+        },
+        {
+          "narrationId": "scene-14-line-02",
+          "text": "The difference comes down to one property of magma, called viscosity.",
+          "overlapFrames": 81
+        }
+      ]
+    },
+    {
+      "shotId": "shot-038",
+      "sceneId": "scene-14",
+      "fromSeconds": 283.3666666666667,
+      "toSeconds": 291.56666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-14-line-02",
+          "text": "The difference comes down to one property of magma, called viscosity.",
+          "overlapFrames": 48
+        },
+        {
+          "narrationId": "scene-14-line-03",
+          "text": "Viscosity means how thick and sticky a liquid is, or how much it resists flowing.",
+          "overlapFrames": 162
+        },
+        {
+          "narrationId": "scene-14-line-04",
+          "text": "Think of water and honey. Water pours fast, but honey is thick and slow.",
+          "overlapFrames": 30
+        }
+      ]
+    },
+    {
+      "shotId": "shot-039",
+      "sceneId": "scene-14",
+      "fromSeconds": 291.56666666666666,
+      "toSeconds": 299.76666666666665,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-14-line-04",
+          "text": "Think of water and honey. Water pours fast, but honey is thick and slow.",
+          "overlapFrames": 117
+        },
+        {
+          "narrationId": "scene-14-line-05",
+          "text": "Magma can be runny like water, or sticky like cold honey.",
+          "overlapFrames": 120
+        }
+      ]
+    },
+    {
+      "shotId": "shot-040",
+      "sceneId": "scene-15",
+      "fromSeconds": 299.76666666666665,
+      "toSeconds": 309.1,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-15-line-01",
+          "text": "In runny magma, gas bubbles slip upward and pop out easily, like bubbles in soda.",
+          "overlapFrames": 169
+        },
+        {
+          "narrationId": "scene-15-line-02",
+          "text": "So the lava pours out gently, spreading in glowing rivers and shooting up in fountains.",
+          "overlapFrames": 102
+        }
+      ]
+    },
+    {
+      "shotId": "shot-041",
+      "sceneId": "scene-15",
+      "fromSeconds": 309.1,
+      "toSeconds": 318.43333333333334,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-15-line-02",
+          "text": "So the lava pours out gently, spreading in glowing rivers and shooting up in fountains.",
+          "overlapFrames": 65
+        },
+        {
+          "narrationId": "scene-15-line-03",
+          "text": "Sticky magma is different. Its thick goo grabs the bubbles and traps them inside.",
+          "overlapFrames": 165
+        },
+        {
+          "narrationId": "scene-15-line-04",
+          "text": "With nowhere to go, the gas keeps pushing until the pressure becomes enormous.",
+          "overlapFrames": 44
+        }
+      ]
+    },
+    {
+      "shotId": "shot-042",
+      "sceneId": "scene-15",
+      "fromSeconds": 318.43333333333334,
+      "toSeconds": 327.76666666666665,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-15-line-04",
+          "text": "With nowhere to go, the gas keeps pushing until the pressure becomes enormous.",
+          "overlapFrames": 100
+        },
+        {
+          "narrationId": "scene-15-line-05",
+          "text": "Then the magma blasts apart, flinging ash, gas and rock fragments high into the sky.",
+          "overlapFrames": 171
+        }
+      ]
+    },
+    {
+      "shotId": "shot-043",
+      "sceneId": "scene-16",
+      "fromSeconds": 327.76666666666665,
+      "toSeconds": 336.2,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-16-line-01",
+          "text": "These two eruption styles also build two very different kinds of volcanoes.",
+          "overlapFrames": 154
+        },
+        {
+          "narrationId": "scene-16-line-02",
+          "text": "Runny lava travels far before it cools, adding thin layer after thin layer, spreading out wide.",
+          "overlapFrames": 90
+        }
+      ]
+    },
+    {
+      "shotId": "shot-044",
+      "sceneId": "scene-16",
+      "fromSeconds": 336.2,
+      "toSeconds": 344.6333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-16-line-02",
+          "text": "Runny lava travels far before it cools, adding thin layer after thin layer, spreading out wide.",
+          "overlapFrames": 108
+        },
+        {
+          "narrationId": "scene-16-line-03",
+          "text": "That builds a shield volcano, broad with gentle slopes, like a warrior's shield lying flat.",
+          "overlapFrames": 142
+        }
+      ]
+    },
+    {
+      "shotId": "shot-045",
+      "sceneId": "scene-16",
+      "fromSeconds": 344.6333333333333,
+      "toSeconds": 353.1,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-16-line-03",
+          "text": "That builds a shield volcano, broad with gentle slopes, like a warrior's shield lying flat.",
+          "overlapFrames": 38
+        },
+        {
+          "narrationId": "scene-16-line-04",
+          "text": "Sticky magma piles up layers of ash and thick lava close to the opening.",
+          "overlapFrames": 151
+        },
+        {
+          "narrationId": "scene-16-line-05",
+          "text": "Those stacked layers build a stratovolcano, a steep, cone-shaped mountain.",
+          "overlapFrames": 59
+        }
+      ]
+    },
+    {
+      "shotId": "shot-046",
+      "sceneId": "scene-16",
+      "fromSeconds": 353.1,
+      "toSeconds": 361.53333333333336,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-16-line-05",
+          "text": "Those stacked layers build a stratovolcano, a steep, cone-shaped mountain.",
+          "overlapFrames": 94
+        },
+        {
+          "narrationId": "scene-16-line-06",
+          "text": "So the thickness of magma shapes both the eruption and the volcano itself.",
+          "overlapFrames": 150
+        }
+      ]
+    },
+    {
+      "shotId": "shot-047",
+      "sceneId": "scene-17",
+      "fromSeconds": 361.53333333333336,
+      "toSeconds": 368.8666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-17-line-01",
+          "text": "Now let's put the whole story together, from melted rock to eruption.",
+          "overlapFrames": 133
+        },
+        {
+          "narrationId": "scene-17-line-02",
+          "text": "First, rock deep underground melts into magma, mostly where tectonic plates meet.",
+          "overlapFrames": 33
+        }
+      ]
+    },
+    {
+      "shotId": "shot-048",
+      "sceneId": "scene-17",
+      "fromSeconds": 368.8666666666667,
+      "toSeconds": 376.23333333333335,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-17-line-02",
+          "text": "First, rock deep underground melts into magma, mostly where tectonic plates meet.",
+          "overlapFrames": 135
+        },
+        {
+          "narrationId": "scene-17-line-03",
+          "text": "It can also melt above hot spots, unusually hot areas deep inside Earth.",
+          "overlapFrames": 83
+        }
+      ]
+    },
+    {
+      "shotId": "shot-049",
+      "sceneId": "scene-17",
+      "fromSeconds": 376.23333333333335,
+      "toSeconds": 383.56666666666666,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-17-line-03",
+          "text": "It can also melt above hot spots, unusually hot areas deep inside Earth.",
+          "overlapFrames": 73
+        },
+        {
+          "narrationId": "scene-17-line-04",
+          "text": "That magma is less dense than the solid rock around it, so it rises.",
+          "overlapFrames": 138
+        }
+      ]
+    },
+    {
+      "shotId": "shot-050",
+      "sceneId": "scene-18",
+      "fromSeconds": 383.56666666666666,
+      "toSeconds": 391.8333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-18-line-01",
+          "text": "Rising magma collects in a magma chamber, a pool of melted rock underground.",
+          "overlapFrames": 168
+        },
+        {
+          "narrationId": "scene-18-line-02",
+          "text": "As it rises, gases dissolved inside form bubbles that grow bigger and bigger.",
+          "overlapFrames": 71
+        }
+      ]
+    },
+    {
+      "shotId": "shot-051",
+      "sceneId": "scene-18",
+      "fromSeconds": 391.8333333333333,
+      "toSeconds": 400.1333333333333,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-18-line-02",
+          "text": "As it rises, gases dissolved inside form bubbles that grow bigger and bigger.",
+          "overlapFrames": 95
+        },
+        {
+          "narrationId": "scene-18-line-03",
+          "text": "Those bubbles push outward, and pressure builds until the rock above cracks.",
+          "overlapFrames": 145
+        }
+      ]
+    },
+    {
+      "shotId": "shot-052",
+      "sceneId": "scene-19",
+      "fromSeconds": 400.1333333333333,
+      "toSeconds": 407.7,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-19-line-01",
+          "text": "Then thickness decides what happens next.",
+          "overlapFrames": 90
+        },
+        {
+          "narrationId": "scene-19-line-02",
+          "text": "Runny magma lets gas escape easily, so lava flows out gently.",
+          "overlapFrames": 128
+        }
+      ]
+    },
+    {
+      "shotId": "shot-053",
+      "sceneId": "scene-19",
+      "fromSeconds": 407.7,
+      "toSeconds": 415.3,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-19-line-02",
+          "text": "Runny magma lets gas escape easily, so lava flows out gently.",
+          "overlapFrames": 11
+        },
+        {
+          "narrationId": "scene-19-line-03",
+          "text": "Sticky magma traps gas until it bursts out in an explosive eruption.",
+          "overlapFrames": 144
+        },
+        {
+          "narrationId": "scene-19-line-04",
+          "text": "So rock melts, magma rises, gas builds pressure, and thickness shapes the eruption.",
+          "overlapFrames": 67
+        }
+      ]
+    },
+    {
+      "shotId": "shot-054",
+      "sceneId": "scene-19",
+      "fromSeconds": 415.3,
+      "toSeconds": 422.8666666666667,
+      "overlappingMeasuredNarration": [
+        {
+          "narrationId": "scene-19-line-04",
+          "text": "So rock melts, magma rises, gas builds pressure, and thickness shapes the eruption.",
+          "overlapFrames": 101
+        },
+        {
+          "narrationId": "scene-19-line-05",
+          "text": "Now you can tell that story in your own words.",
+          "overlapFrames": 87
+        }
+      ]
+    }
+  ],
+  "timingSummary": {
+    "plannedShots": 54,
+    "shotsWithSpeechOverlap": 54,
+    "measuredNarrationLinesMapped": 87,
+    "linesSpanningMoreThanOneShot": 35,
+    "interpretation": "A spoken sentence may span a cut; this is a review locator, not an error verdict or semantic score."
+  }
+}

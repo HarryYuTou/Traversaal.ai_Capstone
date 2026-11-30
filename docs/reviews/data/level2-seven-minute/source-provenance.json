@@ -1,0 +1,14 @@
+{
+  "kind": "level2-long-form-generation-and-composition",
+  "sourceRun": "validation-volcano-7min-02",
+  "resolution": "480p",
+  "note": "Reused real narration and subtitles; not a fresh script or browser acceptance run.",
+  "files": {
+    "scene-plan.json": "11c52c0fd8b833266526c54ac0d46567f1418c562b2501efea2192aea994e017",
+    "audio-manifest.json": "9b405eab093a2a55ea1d92705572bc52db57e09647f877fd5b4176bdb47919bb",
+    "video/timeline.json": "32eaf8c2394c304f44ba7a3af96b4b2c9874f6e59c3fbc4a4de020967875b5d9",
+    "video/narration.wav": "351289228a48d4cb4caee7cec3acc7b7de891b15850a678351fcceefec07d23c",
+    "video/subtitles.srt": "d33e483be3a52bf2be2feea190fe3d5d231228e486e9f481b417a87de88b7ea3",
+    "video/subtitles.vtt": "a7037f31245a709040eef07320b39288850b9fb36fb2454bf2f2d2dd497c2825"
+  }
+}

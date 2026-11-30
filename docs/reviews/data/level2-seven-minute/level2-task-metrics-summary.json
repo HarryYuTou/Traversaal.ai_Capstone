@@ -1,0 +1,12 @@
+{
+  "completedTasksReadBack": 54,
+  "allModelsMatch": true,
+  "allRecordedUsageMatches": true,
+  "serverElapsedMeanSec": 112.38888888888889,
+  "serverElapsedMedianSec": 106.5,
+  "serverElapsedMinSec": 92,
+  "serverElapsedMaxSec": 159,
+  "firstAcceptedTaskAt": 1796025547,
+  "lastCompletedTaskAt": 1796032950,
+  "totalCompletionTokens": 4562460
+}
