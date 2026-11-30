@@ -21,7 +21,7 @@ from .timeline import build_timeline, write_timeline
 
 LEVEL1_SECONDS = 420
 MAX_EXTENSION_ROUNDS = 2
-EXTENSION_PROMPT_VERSION = "duration-extension-v1"
+EXTENSION_PROMPT_VERSION = "duration-extension-v2"
 
 
 class DurationError(RuntimeError):
@@ -71,8 +71,27 @@ def _text_key(text: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", " ".join(text.lower().split()))
 
 
+def _extension_position(plan):
+    """Return the insertion index and owning chapter without splitting a named recap.
+
+    Chapter titles are free text, so only explicit closing titles qualify.
+    Otherwise preserve the legacy placement before the final scene. With no
+    preceding chapter (including a single-chapter plan), use that fallback too.
+    """
+    if plan.chapters and len(plan.chapters) > 1:
+        closing = plan.chapters[-1]
+        title = re.sub(r"[^a-z0-9]+", " ", closing.title.lower()).strip()
+        if re.match(r"^(?:recap|summary|conclusion|conclusions|closing|wrap up|takeaways|key takeaways|final thoughts)\b", title):
+            index = next(i for i, scene in enumerate(plan.scenes) if scene.id == closing.scene_ids[0])
+            return index, plan.chapters[-2]
+    index = len(plan.scenes) - 1
+    chapter = next((chapter for chapter in plan.chapters or ()
+                    if plan.scenes[index].id in chapter.scene_ids), None)
+    return index, chapter
+
+
 def merge_extension(plan, extension, round_number: int):
-    """Insert new scenes before the conclusion, retaining every original scene/line ID."""
+    """Add explanation before a closing chapter or final scene, preserving original data."""
     data = plan.model_dump(mode="json", by_alias=True, exclude_none=True)
     additions = extension.model_dump(mode="json", by_alias=True, exclude_none=True)["scenes"]
     if len(data["scenes"]) + len(additions) > MAX_SCENES:
@@ -91,11 +110,12 @@ def merge_extension(plan, extension, round_number: int):
             line["id"] = f"duration-{round_number:02d}-scene-{index:02d}-line-{number:02d}"
             if line["id"] in existing_ids:
                 raise DurationError("Duration repair narration IDs already exist.")
-    final_id = data["scenes"][-1]["id"]
-    data["scenes"][-1:-1] = additions
-    if data.get("chapters"):
-        chapter = next(chapter for chapter in data["chapters"] if final_id in chapter["sceneIds"])
-        index = chapter["sceneIds"].index(final_id)
+    position, owner = _extension_position(plan)
+    anchor_id = data["scenes"][position]["id"]
+    data["scenes"][position:position] = additions
+    if owner is not None:
+        chapter = next(chapter for chapter in data["chapters"] if chapter["id"] == owner.id)
+        index = chapter["sceneIds"].index(anchor_id) if anchor_id in chapter["sceneIds"] else len(chapter["sceneIds"])
         chapter["sceneIds"][index:index] = [scene["id"] for scene in additions]
     return validate_plan(data)
 
@@ -110,13 +130,18 @@ def generate_extension(plan, spec, manifest, missing_seconds, client, reference_
         raise DurationError("The plan has no room for the two scenes required for a useful duration extension.")
     extension_spec = {**spec, "targetDurationSec": seconds, "sceneCap": cap}
     low, words, high = word_range(seconds)
-    context = [{"title": scene.visual.title, "purpose": scene.purpose,
+    position, owner = _extension_position(plan)
+    anchor = plan.scenes[position]
+    placement = (f"The new scenes belong to chapter {owner.id!r} ({owner.title!r}). " if owner else "")
+    context = [{"id": scene.id, "title": scene.visual.title, "purpose": scene.purpose,
                 "narration": [line.text for line in scene.narration]} for scene in plan.scenes]
     prompt = (f"Topic: {spec['topic']}\nAudience: {spec['audience']}\n"
               f"The measured video is short by {missing_seconds:.2f} seconds. "
               f"Add a useful explanation of about {words} words (between {low} and {high}), in 2 to {cap} scenes. "
-              "These scenes will be inserted immediately before the final scene shown below. "
-              "Preserve the conclusion's meaning and give the new material a natural lead-in.\n"
+              f"These scenes will be inserted immediately before scene {anchor.id!r} ({anchor.visual.title!r}). "
+              f"{placement}Preserve the existing recap and conclusion; do not introduce new material after the recap begins. "
+              "Give the new material a natural lead-in and lead into the following existing scene.\n"
+              f"Existing chapters, in order:\n{json.dumps([chapter.model_dump(mode='json', by_alias=True) for chapter in plan.chapters or ()], ensure_ascii=False)}\n"
               f"Existing scenes, in order:\n{json.dumps(context, ensure_ascii=False)}")
     if reference_text:
         prompt += f"\nReference material (facts must stay within it):\n<reference>\n{reference_text}\n</reference>"
