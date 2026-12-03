@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 from capstone_script.__main__ import main
 from capstone_script.duration import (
-    DurationError, duration_check, ensure_minimum_duration, merge_extension, requested_minimum, require_duration,
+    DurationError, duration_check, ensure_minimum_duration, generate_extension, merge_extension, requested_minimum, require_duration,
 )
 from capstone_script.narrate import narrate_plan
 from capstone_script.planner import write_json
@@ -59,14 +59,76 @@ class DurationPolicyTests(unittest.TestCase):
             with self.subTest(seconds=seconds), self.assertRaises(DurationError):
                 duration_check(spec, seconds, "rendered-mp4")
 
-    def test_merge_keeps_original_ids_order_and_final_chapter_membership(self):
+    def test_merge_keeps_original_scenes_and_entire_recap_together(self):
         plan = load_plan(ROOT / "fixtures/scene-plan.long.json")
+        snapshot = dump_plan(plan)
         merged = merge_extension(plan, extra_plan(), 1)
         originals = {scene.id: scene for scene in plan.scenes}
         self.assertEqual([scene for scene in merged.scenes if scene.id in originals], plan.scenes)
-        self.assertEqual(merged.scenes[-1], plan.scenes[-1])
-        self.assertEqual(merged.chapters[-1].scene_ids[-3:],
-                         ["duration-01-scene-01", "duration-01-scene-02", plan.scenes[-1].id])
+        self.assertEqual(merged.chapters[-1], plan.chapters[-1])
+        self.assertEqual(merged.chapters[-2].scene_ids,
+                         plan.chapters[-2].scene_ids + ["duration-01-scene-01", "duration-01-scene-02"])
+        self.assertEqual([scene.id for scene in merged.scenes[-4:]],
+                         ["duration-01-scene-01", "duration-01-scene-02"] + plan.chapters[-1].scene_ids)
+        self.assertEqual(dump_plan(plan), snapshot)
+
+    def test_closing_title_variants_protect_the_whole_chapter(self):
+        data = load_plan(ROOT / "fixtures/scene-plan.long.json").model_dump(mode="json", by_alias=True)
+        for title in ("Summary", "Conclusion: What We Learned", "CONCLUSIONS", "Closing Remarks",
+                      "Wrap-up", "Takeaways", "Key Takeaways", "Final Thoughts"):
+            with self.subTest(title=title):
+                data["chapters"][-1]["title"] = title
+                plan = validate_plan(data)
+                merged = merge_extension(plan, extra_plan(), 1)
+                self.assertEqual(merged.chapters[-1], plan.chapters[-1])
+                self.assertEqual(merged.scenes[-2:], plan.scenes[-2:])
+
+    def test_two_rounds_append_in_order_before_the_same_recap(self):
+        plan = load_plan(ROOT / "fixtures/scene-plan.long.json")
+        first = merge_extension(plan, extra_plan(1), 1)
+        merged = merge_extension(first, extra_plan(2), 2)
+        additions = [f"duration-{round_number:02d}-scene-{scene:02d}"
+                     for round_number in (1, 2) for scene in (1, 2)]
+        self.assertEqual(merged.chapters[-2].scene_ids, plan.chapters[-2].scene_ids + additions)
+        self.assertEqual(merged.chapters[-1], plan.chapters[-1])
+        self.assertEqual([scene.id for scene in merged.scenes],
+                         [scene.id for scene in plan.scenes[:-2]] + additions + plan.chapters[-1].scene_ids)
+
+    def test_legacy_placement_for_unchaptered_single_chapter_and_nonclosing_chapters(self):
+        long_data = load_plan(ROOT / "fixtures/scene-plan.long.json").model_dump(mode="json", by_alias=True)
+        long_data["chapters"][-1]["title"] = "Applying the Method"
+        single = PLAN.model_dump(mode="json", by_alias=True)
+        single["chapters"] = [{"id": "only-chapter", "title": "Recap",
+                               "sceneIds": [scene.id for scene in PLAN.scenes]}]
+        for plan in (PLAN, validate_plan(single), validate_plan(long_data)):
+            with self.subTest(chapters=len(plan.chapters or ())):
+                merged = merge_extension(plan, extra_plan(), 1)
+                self.assertEqual(merged.scenes[-1], plan.scenes[-1])
+                self.assertEqual([scene.id for scene in merged.scenes[-3:-1]],
+                                 ["duration-01-scene-01", "duration-01-scene-02"])
+                if plan.chapters:
+                    self.assertEqual(merged.chapters[-1].scene_ids,
+                                     plan.chapters[-1].scene_ids[:-1] +
+                                     ["duration-01-scene-01", "duration-01-scene-02", plan.scenes[-1].id])
+                else:
+                    self.assertIsNone(merged.chapters)
+
+    def test_extension_prompt_uses_the_actual_merge_boundary(self):
+        chaptered = load_plan(ROOT / "fixtures/scene-plan.long.json")
+        for plan, anchor, owner in ((chaptered, chaptered.scenes[-2], chaptered.chapters[-2]),
+                                    (PLAN, PLAN.scenes[-1], None)):
+            with self.subTest(chapters=bool(plan.chapters)):
+                spec = {"topic": "A topic", "audience": "Curious adults", "allowedTemplates": ["concept", "flow"]}
+                with patch("capstone_script.duration.request_json", return_value=extra_plan()) as request:
+                    extension = generate_extension(plan, spec, {"totalSpeechSeconds": 400},
+                                                   15, Mock(), None, [], lambda message: None)
+                prompt = request.call_args.args[2]
+                self.assertIn(f"immediately before scene {anchor.id!r}", prompt)
+                if owner:
+                    self.assertIn(f"belong to chapter {owner.id!r}", prompt)
+                merged = merge_extension(plan, extension, 1)
+                ids = [scene.id for scene in merged.scenes]
+                self.assertEqual(ids[ids.index("duration-01-scene-02") + 1], anchor.id)
 
     def test_exact_repeated_narration_cannot_fill_the_duration_gap(self):
         with self.assertRaisesRegex(DurationError, "repeated"):
@@ -167,6 +229,27 @@ class DurationRepairTests(unittest.TestCase):
         self.assertIn("Example 1", (self.run / "video/subtitles.vtt").read_text())
         self.assertNotIn("Example 1", (backup / "video/subtitles.vtt").read_text())
         require_duration(self.run, build_timeline(merged, saved)["durationSeconds"], "narrated-timeline")
+
+    def test_chaptered_repair_preserves_recap_and_reuses_original_audio(self):
+        plan = load_plan(ROOT / "fixtures/scene-plan.long.json")
+        self.run = self.run / "chaptered"
+        self.run.mkdir()
+        (self.run / "scene-plan.json").write_text(dump_plan(plan))
+        manifest = narrate_plan(plan, self.run, DurationEngine)
+        before = build_timeline(plan, manifest)["durationSeconds"]
+        self.spec.update(targetDurationSec=600, minimumDurationSec=int(before) + 10)
+        write_json(self.run / "project-spec.json", self.spec)
+        with patch("capstone_script.duration.generate_extension", return_value=extra_plan()), \
+                patch("capstone_script.review.write_review"):
+            merged = ensure_minimum_duration(self.run, Mock(), DurationEngine)
+        self.assertEqual(merged.chapters[-1], plan.chapters[-1])
+        self.assertEqual(merged.scenes[-2:], plan.scenes[-2:])
+        saved = json.loads((self.run / "audio-manifest.json").read_text())
+        self.assertEqual(saved["reusedLines"], len(manifest["blocks"]))
+        self.assertGreaterEqual(build_timeline(merged, saved)["durationSeconds"], self.spec["minimumDurationSec"])
+        self.assertEqual(load_plan(self.run / "scene-plan.json"), merged)
+        subtitles = " ".join((self.run / "video/subtitles.vtt").read_text().split())
+        self.assertLess(subtitles.index("Example 1"), subtitles.index(plan.scenes[-2].narration[0].text))
 
     def test_two_insufficient_extensions_fail_without_claiming_acceptance(self):
         self.spec.update(targetDurationSec=420, minimumDurationSec=420)

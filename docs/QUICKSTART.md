@@ -98,6 +98,14 @@ unchanged audio. At most two successfully promoted content extensions are
 allowed. The renderer checks the completed MP4 again; a short result cannot
 pass. Speech speed and silent pauses are not stretched to fill the gap.
 
+When the last chapter has an explicit closing title (Recap, Summary, Conclusion,
+Closing, Wrap-up, Takeaways, Key takeaways, or Final thoughts), added scenes go
+before that entire chapter and are appended to the preceding chapter. Its title
+and subject guide the extension request; the closing chapter stays intact.
+Plans with no chapters, only one chapter, or an unrecognized final chapter title
+retain insertion immediately before the final scene. This is a conservative
+title-based rule, not automatic detection of every possible conclusion.
+
 Use `--minimum-duration 0` on a new request to opt out. Older run specs without
 `minimumDurationSec` retain their original behavior. To opt an existing
 narrated run into the check, keep its `project-spec.json` and run:
