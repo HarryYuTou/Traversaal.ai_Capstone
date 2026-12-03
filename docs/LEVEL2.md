@@ -185,9 +185,10 @@ Current checks (2026-11-19):
 The full-video preparation is saved at `runs/level2-full-video-preview`. It is a
 prepared job, not a completed MP4. Resume would start paid video generation.
 
-No paid Ark request is made by these tests. A new full-video MP4 and live browser
-playback still need acceptance testing in an environment with localhost and API
-access; passing tests does not establish generated content quality.
+No paid Ark request was made by the 2026-11-19 tests. At that time, a new
+full-video MP4 and live browser playback still needed acceptance testing in an
+environment with localhost and API access; passing tests does not establish
+generated content quality.
 
 ```sh
 .venv/bin/python -m unittest discover -s tests
@@ -196,3 +197,18 @@ npm --prefix renderer run test:motion
 npm --prefix web test
 npm --prefix web run build
 ```
+
+## Seven-minute real-run verification (2026-11-30)
+
+A completed real **422.869-second**, **480p** full-video run
+generated all **54 clips** with `doubao-seedance-2-0-fast-260128`. Per-frame
+coverage, exact normalized clip lengths, full audio/video decoding, preserved
+narration timing, offline completed-clip reuse and a real in-flight orchestrator
+interruption/resume passed. Usage-based video cost was estimated at
+**CNY 168.8110**, plus **USD 0.3517** for shot direction.
+
+This run reused existing measured narration; it did not repeat fresh script/TTS
+generation or browser acceptance. Sparse visual samples do not establish
+word/action synchronization or overall educational quality. See the
+[long-form report and reproducible offline checks](reviews/2026-11-30-level2-seven-minute-validation.md)
+for provenance, measured results, recovery evidence and remaining acceptance work.

@@ -1,0 +1,22 @@
+[
+  {
+    "shotId": "shot-001",
+    "sampleSeconds": 3,
+    "observation": "Volcanic cone and visible lava ribbon match the opening-shot direction; one still does not verify the complete motion."
+  },
+  {
+    "shotId": "shot-007",
+    "sampleSeconds": 2,
+    "observation": "An exterior volcano blends into a glowing underground region, consistent with the requested transition; transient double-exposure appearance is visible."
+  },
+  {
+    "shotId": "shot-017",
+    "sampleSeconds": 3,
+    "observation": "The boundary-versus-hotspot illustration shows a long straight seam in an ocean-like surface and a distant glowing volcano. It is an illustrative depiction, not a geographic map; geological clarity requires human review."
+  },
+  {
+    "shotId": "shot-025",
+    "sampleSeconds": 3,
+    "observation": "Glowing magma is visible inside branching cracks in layered rock, matching the scene direction. This still supports scene-level relevance but does not verify the complete upward motion or word timing."
+  }
+]

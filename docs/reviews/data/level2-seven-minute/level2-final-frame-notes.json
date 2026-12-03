@@ -1,0 +1,30 @@
+[
+  {
+    "second": 10,
+    "visual": "Volcanic cones and steam in a landscape.",
+    "caption": "That mountain is a volcano, one of the most powerful features on Earth.",
+    "observation": "Broad scene relevance and a readable caption at this sampled frame.",
+    "limitation": "One still does not verify complete shot motion or narration pronunciation."
+  },
+  {
+    "second": 140,
+    "visual": "Two transparent containers with different amounts of orange spheres.",
+    "caption": "The answer is a property called density.",
+    "observation": "A particle-density analogy accompanies the density sentence.",
+    "limitation": "Particle counts, equal-volume interpretation and scientific clarity were not formally scored."
+  },
+  {
+    "second": 280,
+    "visual": "A volcanic cone emitting an ash plume, with foreground lava.",
+    "caption": "So why do some eruptions ooze while others explode?",
+    "observation": "Relevant eruption imagery at a comparison question.",
+    "limitation": "This single frame does not show or validate both contrasted eruption types."
+  },
+  {
+    "second": 418,
+    "visual": "A close view of an explosive eruption.",
+    "caption": "So rock melts, magma rises, gas builds pressure, and thickness shapes the eruption.",
+    "observation": "An eruption accompanies the concluding mechanism summary.",
+    "limitation": "This frame does not separately depict each narrated mechanism or prove word/action synchronization."
+  }
+]
